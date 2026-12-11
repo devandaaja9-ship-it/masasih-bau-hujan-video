@@ -1,1 +1,1 @@
-# masasih-bau-hujan-video
+# MASA SIH? — Bau Hujan (Video 7)\n\nRender video edukasi vertikal 9:16 dengan narasi asli dari tujuh segmen audio.\n\n## Tambahkan audio\nUnggah tujuh MP3 ke folder `audio/` dengan nama `voice_segment_01.mp3` sampai `voice_segment_07.mp3`.\n\n## Render\nBuka **Actions → Render Video MP4 → Run workflow**. Unduh artifact `masasih-bau-hujan-video` setelah proses selesai.\n\nTidak ada voice-over tambahan, musik, SFX, subtitle, logo, atau watermark.\n

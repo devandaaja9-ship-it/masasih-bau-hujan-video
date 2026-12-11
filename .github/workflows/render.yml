@@ -1,0 +1,32 @@
+name: Render Video MP4
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "audio/**"
+      - "renderer.py"
+      - ".github/workflows/render.yml"
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pil python3-numpy
+      - name: Check narration files
+        run: |
+          for i in 01 02 03 04 05 06 07; do
+            test -s "audio/voice_segment_${i}.mp3" || { echo "Missing audio/voice_segment_${i}.mp3"; exit 1; }
+          done
+      - name: Render vertical MP4
+        run: python3 renderer.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: masasih-bau-hujan-video
+          path: output/masasih-bau-hujan-video.mp4
+          if-no-files-found: error
